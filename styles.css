@@ -27,3 +27,5 @@
 @media(max-width:650px){.dorm-grid{grid-template-columns:1fr}.dorm-card p{min-height:0}.detail-backdrop{padding:10px}.detail-card{max-height:calc(100vh - 20px);padding:16px}.detail-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.detail-card>h2{font-size:20px}.grade-report-card{gap:9px;padding:12px}.grade-report-card>strong{font-size:10px}}
 
 .profile-actions{display:flex;gap:14px;flex-wrap:wrap}.profile-actions .character-edit{font-size:10px;color:#d8c5ff}
+
+.story-box{padding:22px;margin:12px 0;line-height:1.85}.story-box p{color:var(--muted);font-size:14px}.story-choice{display:block;width:100%;white-space:normal;margin:10px 0;text-align:left;font-size:13px}.tabs{flex-wrap:wrap}.story-box h2,.story-box h3{color:var(--gold)}

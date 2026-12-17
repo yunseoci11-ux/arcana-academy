@@ -1,2 +1,2 @@
-# ARCANA ACADEMY v0.4.0
-Mobile-first fantasy academy study RPG.
+# ARCANA ACADEMY v0.6.0
+Mobile study RPG. Local storage.
