@@ -14,7 +14,7 @@
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
   <header class="topbar">
     <a class="brand" href="./"><span class="brand-mark">✦</span><span>ARCANA <b>ACADEMY</b><small>THE PATH OF ASCENSION</small></span></a>
-    <div class="top-actions"><span id="saveStatus" class="save-status">기기 저장</span><button class="icon-btn" id="backupBtn" title="기록 백업">↧</button><button class="icon-btn" id="restoreBtn" title="백업 복원">↥</button></div>
+    <div class="top-actions"><span id="saveStatus" class="save-status">기기 저장</span><button class="icon-btn" id="backupBtn" title="기록 백업">↧</button></div>
   </header>
 
   <main class="shell">
@@ -31,7 +31,7 @@
     <section class="profile-grid">
       <article class="panel profile-card">
         <div class="section-kicker">YOUR CHARACTER</div>
-        <div class="profile-row"><div class="avatar">✧</div><div><h2 id="playerName">신입생</h2><p id="rankText">평민 출신 · 아카데미 1학년</p></div></div>
+        <div class="profile-row"><div class="avatar">✧</div><div><h2 id="playerName">신입생</h2><p id="rankText">출신 미정 · 아카데미 1학년</p><p id="dormText" class="profile-extra">기숙사 배정 대기</p></div></div><button id="editCharacterBtn" class="text-btn character-edit">인물 설정 보기 / 변경</button>
         <div class="level-row"><span>LEVEL <b id="level">1</b></span><span><b id="xpText">0 / 100 EXP</b></span></div>
         <div class="xp-track"><div id="xpBar" class="xp-fill"></div></div>
         <div class="stat-grid">
@@ -95,6 +95,23 @@
 
     <footer>ARCANA ACADEMY <span>·</span> 현실의 노력이 세계의 역사가 됩니다.</footer>
   </main>
+  <section id="characterSetup" class="setup-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="setupTitle">
+    <div class="setup-card panel">
+      <div class="section-kicker">THE BEGINNING OF YOUR STORY</div>
+      <h2 id="setupTitle">입학 전, 한 사람의 이야기</h2>
+      <p class="setup-intro">아르카나에 입학하기 전 당신은 어떤 삶을 살아왔을까요?</p>
+      <div class="setup-grid">
+        <div class="setup-field"><label for="characterName">이름</label><div class="name-line"><input id="characterName" maxlength="20" placeholder="이름"><button id="rerollBtn" class="secondary-btn" type="button">운명 재추첨</button></div></div>
+        <div class="setup-field"><label>출신 신분</label><div id="originPreview" class="preview-value"></div></div>
+        <div class="setup-field"><label>타고난 성향</label><div id="traitPreview" class="preview-value"></div></div>
+      </div>
+      <div class="setup-story"><div class="section-kicker">BEFORE THE ACADEMY</div><p id="backstoryPreview"></p></div>
+      <div class="setup-field"><label>기숙사 배정 방식</label><div class="choice-row"><label class="choice-card"><input type="radio" name="dormMode" value="aptitude" checked><span><b>자질에 따른 배정</b><small>성향과 능력치를 분석해 배정</small></span></label><label class="choice-card"><input type="radio" name="dormMode" value="random"><span><b>무작위 배정</b><small>운명에 맡기는 특별 배정</small></span></label></div></div>
+      <div class="dorm-preview"><span class="section-kicker">YOUR DORMITORY</span><strong id="dormPreviewName">별빛의 탑 · 셀레스티아</strong><p id="dormPreviewDesc"></p></div>
+      <div class="setup-actions"><button id="rerollDormBtn" class="secondary-btn" type="button">기숙사 다시 추첨</button><button id="confirmCharacterBtn" class="primary-btn" type="button">이 설정으로 입학하기</button></div>
+      <p class="hint">이 설정은 기존 공부 기록과 경험치에 영향을 주지 않습니다. 입학 후에도 인물 설정에서 변경할 수 있어요.</p>
+    </div>
+  </section>
   <input id="restoreInput" type="file" accept="application/json" hidden>
   <script src="./app.js"></script>
 </body>
