@@ -1,4 +1,2 @@
-# ARCANA ACADEMY v0.11.0
-Campus life, branching dialogue, admission report and searchable roster. Local save key unchanged.
-
- v0.14: autonomous daily growth, mana messenger, six-subject goals. Local simulation, no background push.
+# ARCANA ACADEMY: REBIRTH
+새 GitHub 저장소에 이 폴더의 파일을 업로드하고 Pages를 활성화하세요. 기존 게임과 저장 키가 다릅니다. 기록은 브라우저에 저장되며 메뉴에서 백업할 수 있습니다. 시험 날짜는 게임용 설정입니다. 현재 스토리는 4개 에피소드의 초기판이며 AI 자유 대화나 서버 푸시는 없습니다.

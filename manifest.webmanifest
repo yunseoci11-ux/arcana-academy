@@ -1,18 +1,1 @@
-{
-  "name": "ARCANA ACADEMY",
-  "short_name": "ARCANA",
-  "start_url": "./",
-  "scope": "./",
-  "display": "standalone",
-  "background_color": "#0d1022",
-  "theme_color": "#111329",
-  "description": "현실의 공부가 마법의 성장이 되는 판타지 아카데미 RPG",
-  "icons": [
-    {
-      "src": "./icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
-  ]
-}
+{"name":"Arcana Academy Rebirth","short_name":"REBIRTH","start_url":"./","display":"standalone","background_color":"#101421","theme_color":"#171d30"}
