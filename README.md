@@ -1,2 +1,2 @@
-# ARCANA ACADEMY v0.6.0
-Mobile study RPG. Local storage.
+# ARCANA ACADEMY v0.9.0
+Four-year campaign and graduation archive.

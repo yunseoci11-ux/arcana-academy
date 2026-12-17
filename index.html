@@ -7,7 +7,7 @@
   <meta name="description" content="현실의 공부가 마법의 성장이 되는 판타지 아카데미 RPG">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css?v=6">
+  <link rel="stylesheet" href="./styles.css?v=9">
   <title>ARCANA ACADEMY</title>
 </head>
 <body>
@@ -48,14 +48,14 @@
     </section>
 
     <nav class="tabs" aria-label="게임 메뉴">
-      <button class="tab" data-tab="world">스토리</button><button class="tab" data-tab="letters">편지</button><button class="tab active" data-tab="quests">퀘스트</button>
+      <button class="tab" data-tab="journey">학년·졸업</button><button class="tab" data-tab="calendar">학사 일정</button><button class="tab" data-tab="society">교내 소식</button><button class="tab" data-tab="life">학교생활</button><button class="tab" data-tab="inventory">소지품</button><button class="tab" data-tab="world">스토리</button><button class="tab" data-tab="letters">편지</button><button class="tab active" data-tab="quests">퀘스트</button>
       <button class="tab" data-tab="record">수련 기록</button>
       <button class="tab" data-tab="status">능력치</button>
       <button class="tab" data-tab="dorms">기숙사</button><button class="tab" data-tab="grades">성적표</button>
-      <button class="tab" data-tab="academy">등장인물</button><button class="tab" data-tab="story">연대기</button>
+      <button class="tab" data-tab="academy">등장인물</button><button class="tab" data-tab="story">활동 일지</button>
     </nav>
 
-    <section id="tab-world" class="tab-panel hidden"><div id="worldContent"></div></section><section id="tab-letters" class="tab-panel hidden"><div id="letterContent"></div></section><section id="tab-quests" class="tab-panel">
+    <section id="tab-journey" class="tab-panel hidden"><div id="journeyContent"></div></section><section id="tab-calendar" class="tab-panel hidden"><div id="calendarContent"></div></section><section id="tab-society" class="tab-panel hidden"><div id="societyContent"></div></section><section id="tab-life" class="tab-panel hidden"><div id="lifeContent"></div></section><section id="tab-inventory" class="tab-panel hidden"><h2>소지품 보관함</h2><p>스토리와 연구 활동으로 획득한 물품입니다. 대표 소지품 장착은 표시용입니다.</p><div id="inventoryContent"></div></section><section id="tab-world" class="tab-panel hidden"><div id="worldContent"></div></section><section id="tab-letters" class="tab-panel hidden"><div id="letterContent"></div></section><section id="tab-quests" class="tab-panel">
       <div class="section-heading"><div><div class="section-kicker">ACADEMY ORDERS</div><h2>오늘의 과제</h2></div><span class="subtle">DAILY QUEST</span></div>
       <div id="questList" class="quest-list"></div>
       <div class="panel weekly-panel"><div><div class="section-kicker">WEEKLY MISSION</div><h3>주간 연구 목표</h3><p>이번 주 누적 수련 시간을 채워 보세요.</p></div><div class="weekly-progress"><b id="weeklyHours">0 / 25h</b><div class="xp-track"><div id="weeklyBar" class="xp-fill"></div></div></div></div>
@@ -128,7 +128,7 @@
         <article class="panel npc-card"><div class="npc-symbol">♜</div><div class="section-kicker">YOUR RIVAL</div><h3>카일 에버렛</h3><p>명문 마도 귀족가의 후계자. 입학 성적 최상위권으로, 누구에게나 예의를 지키지만 승부에서는 한 치도 물러서지 않는다.</p><span class="npc-quote">“실력으로 증명하면 돼. 그게 아카데미의 규칙이니까.”</span></article>
         <article class="panel npc-card"><div class="npc-symbol">✧</div><div class="section-kicker">ARCHIVE KEEPER</div><h3>루시안 교수</h3><p>고대 마법 문헌을 연구하는 교수. 학생의 재능보다 탐구 과정과 기록을 중요하게 여긴다.</p><span class="npc-quote">“답을 외우지 말고, 답에 도달한 이유를 찾아라.”</span></article>
       </div>
-      <div class="panel chronicle"><div class="section-kicker">ACADEMY CHRONICLE</div><h3>성장의 연대기</h3><div id="chronicleList"></div></div>
+      <div class="panel chronicle"><div class="section-kicker">ACADEMY CHRONICLE</div><h3>활동 일지 · 출석, 연구, 선택 기록</h3><div id="chronicleList"></div></div>
     </section>
 
     <footer>ARCANA ACADEMY <span>·</span> 현실의 노력이 세계의 역사가 됩니다.</footer>
@@ -154,6 +154,6 @@
     </div>
   </section>
   <input id="restoreInput" type="file" accept="application/json" hidden>
-  <script src="./app.js?v=6"></script>
+  <script src="./app.js?v=9"></script>
 </body>
 </html>

@@ -29,3 +29,5 @@
 .profile-actions{display:flex;gap:14px;flex-wrap:wrap}.profile-actions .character-edit{font-size:10px;color:#d8c5ff}
 
 .story-box{padding:22px;margin:12px 0;line-height:1.85}.story-box p{color:var(--muted);font-size:14px}.story-choice{display:block;width:100%;white-space:normal;margin:10px 0;text-align:left;font-size:13px}.tabs{flex-wrap:wrap}.story-box h2,.story-box h3{color:var(--gold)}
+
+.life-card{padding:20px;margin:12px 0;line-height:1.8}.life-card p{font-size:13px;color:var(--muted)}.life-card h3{color:var(--gold);margin:5px 0}.cast-link{display:block;margin:10px 0}.tabs{position:sticky;top:72px;z-index:9;background:#111329;padding:10px 0}.attribute-card .xp-track{display:block;margin:10px 0}.attribute-card .xp-fill{display:block}
