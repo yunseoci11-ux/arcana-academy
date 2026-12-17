@@ -7,14 +7,14 @@
   <meta name="description" content="현실의 공부가 마법의 성장이 되는 판타지 아카데미 RPG">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css?v=5">
   <title>ARCANA ACADEMY</title>
 </head>
 <body>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
   <header class="topbar">
     <a class="brand" href="./"><span class="brand-mark">✦</span><span>ARCANA <b>ACADEMY</b><small>THE PATH OF ASCENSION</small></span></a>
-    <div class="top-actions"><span id="saveStatus" class="save-status">기기 저장</span><button class="icon-btn" id="backupBtn" title="기록 백업">↧</button></div>
+    <div class="top-actions"><span id="saveStatus" class="save-status">기기 저장</span><button class="icon-btn" id="restoreBtn" title="백업 복원">↥</button><button class="icon-btn" id="backupBtn" title="기록 백업">↧</button></div>
   </header>
 
   <main class="shell">
@@ -31,7 +31,7 @@
     <section class="profile-grid">
       <article class="panel profile-card">
         <div class="section-kicker">YOUR CHARACTER</div>
-        <div class="profile-row"><div class="avatar">✧</div><div><h2 id="playerName">신입생</h2><p id="rankText">출신 미정 · 아카데미 1학년</p><p id="dormText" class="profile-extra">기숙사 배정 대기</p></div></div><button id="editCharacterBtn" class="text-btn character-edit">인물 설정 보기 / 변경</button>
+        <div class="profile-row"><div class="avatar">✧</div><div><h2 id="playerName">신입생</h2><p id="rankText">출신 미정 · 아카데미 1학년</p><p id="dormText" class="profile-extra">기숙사 배정 대기</p><p id="traitLine" class="profile-trait">고유 재능 미확인</p></div></div><div class="profile-actions"><button id="playerDetailBtn" class="text-btn character-edit" type="button">내 인물 정보 보기</button><button id="editCharacterBtn" class="text-btn character-edit">인물 설정 변경</button></div>
         <div class="level-row"><span>LEVEL <b id="level">1</b></span><span><b id="xpText">0 / 100 EXP</b></span></div>
         <div class="xp-track"><div id="xpBar" class="xp-fill"></div></div>
         <div class="stat-grid">
@@ -41,7 +41,7 @@
       <article class="panel daily-card">
         <div class="section-kicker">TODAY'S RECORD</div>
         <div class="date-line" id="todayDate"></div>
-        <div class="daily-number"><strong id="todayHours">0h 00m</strong><span>오늘의 마력 수련</span></div>
+        <div class="daily-number"><strong id="todayHours">0h 00m</strong><span>오늘의 총 학습 시간</span><small>개인 연구 <b id="todaySelfHours">0h 00m</b></small></div>
         <div class="daily-bottom"><span>아카데미 출석</span><button id="attendanceBtn" class="attendance-btn">출석하기 +20 EXP</button></div>
         <p class="hint" id="attendanceHint">오늘의 출석을 기록해 보세요.</p>
       </article>
@@ -51,7 +51,8 @@
       <button class="tab active" data-tab="quests">퀘스트</button>
       <button class="tab" data-tab="record">수련 기록</button>
       <button class="tab" data-tab="status">능력치</button>
-      <button class="tab" data-tab="story">인물·기록</button>
+      <button class="tab" data-tab="dorms">기숙사</button><button class="tab" data-tab="grades">성적표</button>
+      <button class="tab" data-tab="academy">등장인물</button><button class="tab" data-tab="story">연대기</button>
     </nav>
 
     <section id="tab-quests" class="tab-panel">
@@ -63,7 +64,8 @@
     <section id="tab-record" class="tab-panel hidden">
       <div class="section-heading"><div><div class="section-kicker">FIELD NOTES</div><h2>수련 기록</h2></div><span class="subtle">STUDY LOG</span></div>
       <form id="studyForm" class="panel form-panel">
-        <label>수련 분야<select id="subject"><option value="math">마법 이론 연구 · 수학</option><option value="korean">고대 문헌 해독 · 국어</option><option value="english">고대 언어 연구 · 영어</option><option value="science">원소학 연구 · 과학</option><option value="social">제국사 연구 · 사회</option><option value="etc">자유 연구 · 기타</option></select></label>
+        <label>활동 유형<select id="activityType"><option value="self">개인 연구 · 자습</option><option value="academy">외부 강의 · 학원</option><option value="supplement">보충 수업</option><option value="library">도서관 연구 · 독서</option><option value="mock">모의 평가</option></select></label>
+        <label>수련 분야<select id="subject"><option value="math">마법 이론 연구 · 수학</option><option value="korean">고대 문헌 해독 · 국어</option><option value="english">고대 언어 연구 · 영어</option><option value="science">원소학 연구 · 과학</option><option value="social">제국 문명 연구 · 사회탐구</option><option value="history">왕국사 연구 · 한국사</option><option value="etc">자유 연구 · 기타</option></select></label>
         <div class="form-row"><label>시간<input id="hours" type="number" min="0" max="24" value="1" required></label><label>분<input id="minutes" type="number" min="0" max="59" value="0" required></label></div>
         <label>오늘의 연구 메모 <textarea id="studyNote" rows="2" placeholder="오늘 새롭게 익힌 내용이나 느낀 점"></textarea></label>
         <button class="primary-btn" type="submit">수련 기록 등록</button>
@@ -73,15 +75,51 @@
       <div id="logList" class="log-list"></div>
       <div class="panel exam-panel"><div class="section-kicker">SEMESTER EVALUATION</div><h3>모의고사 성적 기록</h3><p>성적은 성장 과정을 확인하는 용도로만 사용돼요.</p>
         <form id="examForm"><div class="form-row"><label>시험명<input id="examName" placeholder="예: 3월 전국연합" required></label><label>응시일<input id="examDate" type="date" required></label></div>
-        <div class="grade-grid"><label>국어<select id="gradeK"><option>미입력</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select></label><label>수학<select id="gradeM"><option>미입력</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select></label><label>영어<select id="gradeE"><option>미입력</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select></label></div>
+        <div class="grade-grid"><label>국어<select id="gradeK"><option>미입력</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select></label><label>수학<select id="gradeM"><option>미입력</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select></label><label>영어<select id="gradeE"><option>미입력</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select></label><label>사회탐구<select id="gradeSocial"><option>미입력</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select></label><label>과학탐구<select id="gradeScience"><option>미입력</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select></label><label>한국사<select id="gradeHistory"><option>미입력</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select></label></div>
         <button class="primary-btn" type="submit">평가 기록 저장</button></form>
       </div>
-      <div id="examList" class="log-list"></div>
+      <div id="examList" class="log-list"></div><div id="mockRankingPanel" class="panel ranking-panel hidden"></div>
+      <div class="panel exam-panel academy-test-panel"><div class="section-kicker">ACADEMY ASSESSMENT</div><h3>아카데미 쪽지시험 · 정기시험</h3><p>수업 복습 결과를 기록하면 같은 학년 50명 이내의 성적표와 석차가 생성됩니다.</p>
+        <form id="academyTestForm">
+          <div class="form-row"><label>평가 종류<select id="academyTestType"><option value="quiz">쪽지시험</option><option value="midterm">중간고사</option><option value="final">기말고사</option><option value="practical">실기 평가</option></select></label><label>평가 과목<select id="academyTestSubject"><option value="math">마법 이론</option><option value="korean">고대 문헌</option><option value="english">고대 언어</option><option value="social">제국 문명</option><option value="science">원소학</option><option value="history">왕국사</option><option value="practical">실전 마법</option></select></label></div>
+          <div class="form-row"><label>시험명<input id="academyTestName" placeholder="예: 1장 개념 복습 테스트" required></label><label>응시일<input id="academyTestDate" type="date" required></label></div>
+          <div class="form-row"><label>획득 점수<input id="academyTestScore" type="number" min="0" max="100" placeholder="예: 87" required></label><label>만점<input id="academyTestMax" type="number" min="1" max="200" value="100" required></label></div>
+          <label>복습 범위 / 메모<input id="academyTestNote" placeholder="예: 지수로그 개념 및 기본 문제"></label>
+          <button class="primary-btn" type="submit">시험 결과 등록 및 성적표 확인</button>
+        </form>
+      </div>
+      <div id="academyTestHistory" class="log-list"></div>
     </section>
 
     <section id="tab-status" class="tab-panel hidden">
-      <div class="section-heading"><div><div class="section-kicker">PERSONAL ATTRIBUTES</div><h2>능력치 상세</h2></div></div>
-      <div class="panel attribute-list"><div><span>지성 · INT</span><b id="detailInt">10</b><p>마법 이론과 문헌 연구를 통해 성장합니다.</p></div><div><span>집중 · FOC</span><b id="detailFoc">10</b><p>꾸준한 수련 시간에 영향을 받습니다.</p></div><div><span>의지 · WIL</span><b id="detailWil">10</b><p>아카데미 출석을 통해 성장합니다.</p></div><div><span>성취 · ACH</span><b id="detailAch">10</b><p>연구 과제와 평가 기록을 통해 성장합니다.</p></div></div>
+      <div class="section-heading"><div><div class="section-kicker">PERSONAL ATTRIBUTES</div><h2>능력치 상세</h2><p class="hint">등급 순서: D- · D · D+ → C- · C · C+ → B- · B · B+ → A- · A · A+ → S- · S · S+ → EX. EX는 단일 등급이며, 모든 능력치는 계속 성장할 수 있습니다.</p></div></div>
+      <div id="statCards" class="attribute-grid"></div>
+      <div class="panel trait-panel"><div class="section-kicker">UNIQUE TALENT</div><h3 id="playerAbilityName">고유 능력</h3><p id="playerAbilityDesc">캐릭터의 고유 능력이 표시됩니다.</p></div>
+    </section>
+
+    <section id="tab-dorms" class="tab-panel hidden">
+      <div class="section-heading"><div><div class="section-kicker">FOUR GREAT TOWERS</div><h2>아카데미 기숙사</h2><p class="hint">각 탑을 선택하면 소속 학생과 특성, 대표 마법을 확인할 수 있습니다.</p></div></div>
+      <div id="dormGrid" class="dorm-grid"></div>
+      <div id="currentDormPanel" class="panel current-dorm-panel"></div>
+    </section>
+
+    <section id="tab-grades" class="tab-panel hidden">
+      <div class="section-heading"><div><div class="section-kicker">ACADEMIC RECORDS</div><h2>성적표 보관실</h2><p class="hint">모의고사와 아카데미 평가 결과를 선택해 전체 석차와 학생별 점수를 확인하세요.</p></div></div>
+      <div class="grade-actions"><button class="secondary-btn" type="button" data-go-tab="record">+ 새 모의고사 기록</button><button class="secondary-btn" type="button" data-go-tab="record">+ 새 쪽지시험 기록</button></div>
+      <div id="gradeReportList" class="grade-report-list"></div>
+      <div class="panel grade-empty-note">아직 시험 기록이 없다면 수련 기록 메뉴에서 모의고사나 아카데미 시험 결과를 먼저 등록해 주세요.</div>
+    </section>
+
+    <section id="tab-academy" class="tab-panel hidden">
+      <div class="section-heading"><div><div class="section-kicker">ACADEMY DIRECTORY</div><h2>아카데미 인물 사전</h2><p id="academicYearLabel" class="hint">제국력 742년 · 1학년</p></div></div>
+      <div class="panel population-panel"><div class="population-top"><div><div class="section-kicker">FIRST-YEAR INTAKE</div><h3>1학년 입학생 현황</h3><p>최초 입학생 1,000명. 평가 결과에 따라 학적 유지 인원이 달라집니다.</p></div><div class="population-number"><b id="academyPopulation">1,000</b><small>재학생</small></div></div><div class="population-track"><span id="populationBar"></span></div><div class="population-foot"><span>퇴출·자퇴·전출 누적 <b id="dismissedPopulation">0명</b></span><span id="populationRate">100% 재학</span></div><p class="hint" id="dismissalHint">쪽지시험은 소규모, 중간·기말고사는 대규모 학적 심사가 진행됩니다.</p></div>
+      <div class="panel assistant-panel"><div class="section-kicker">ACADEMIC MERIT</div><h3>학업 공로 및 조교 지원</h3><div class="merit-row"><strong id="meritPoints">0 P</strong><span id="assistantEligibility">시험 성적과 연구 실적을 쌓아 조교에 지원할 수 있습니다.</span></div><div class="form-row"><label>지원 희망 과목<select id="assistantSubject"><option value="math">마법 이론</option><option value="korean">고대 문헌</option><option value="english">고대 언어</option><option value="social">제국 문명</option><option value="science">원소학</option><option value="history">왕국사</option><option value="practical">실전 마법</option></select></label><div class="assistant-action"><button id="assistantApplyBtn" class="secondary-btn" type="button">조교 지원</button></div></div><p id="assistantStatus" class="hint">지원 조건: 공로 점수 30점 이상, 최근 아카데미 평가 80점 이상 및 상위 20% 이내.</p></div>
+      <div class="panel year-panel"><div><b>학년과 아카데미의 변화</b><p id="yearHint">학년이 바뀌면 새로운 신입생들이 후배로 등장합니다.</p></div><button id="advanceYearBtn" class="secondary-btn">다음 학년으로 진급</button></div>
+      <div class="section-heading compact"><div><div class="section-kicker">YOUR GENERATION</div><h3>동기와 신입생</h3></div></div><div id="studentRoster" class="people-grid"></div>
+      <div id="juniorSection" class="hidden"><div class="section-heading compact"><div><div class="section-kicker">NEW GENERATION</div><h3>새로 입학한 후배</h3></div></div><div id="juniorRoster" class="people-grid"></div></div>
+      <div class="section-heading compact"><div><div class="section-kicker">UPPERCLASSMEN</div><h3>선배들</h3></div></div><div id="seniorRoster" class="people-grid"></div>
+      <div class="section-heading compact"><div><div class="section-kicker">STUDENT COUNCIL</div><h3>학생회</h3></div></div><div id="councilRoster" class="people-grid"></div>
+      <div class="section-heading compact"><div><div class="section-kicker">TEACHING ASSISTANTS</div><h3>과목별 조교</h3></div></div><div id="assistantRoster" class="people-grid"></div><div class="section-heading compact"><div><div class="section-kicker">FACULTY</div><h3>교수진 · 과목별 담당</h3></div></div><div id="professorRoster" class="people-grid"></div>
     </section>
 
     <section id="tab-story" class="tab-panel hidden">
@@ -95,6 +133,9 @@
 
     <footer>ARCANA ACADEMY <span>·</span> 현실의 노력이 세계의 역사가 됩니다.</footer>
   </main>
+  <section id="detailOverlay" class="detail-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="detail-card panel"><div class="detail-toolbar"><button id="detailBackBtn" class="secondary-btn" type="button">← 뒤로</button><span class="section-kicker">ACADEMY ARCHIVE</span></div><h2 id="detailTitle">상세 정보</h2><div id="detailBody"></div></div>
+  </section>
   <section id="characterSetup" class="setup-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="setupTitle">
     <div class="setup-card panel">
       <div class="section-kicker">THE BEGINNING OF YOUR STORY</div>
@@ -113,6 +154,6 @@
     </div>
   </section>
   <input id="restoreInput" type="file" accept="application/json" hidden>
-  <script src="./app.js"></script>
+  <script src="./app.js?v=5"></script>
 </body>
 </html>

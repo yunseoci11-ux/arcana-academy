@@ -1,2 +1,2 @@
-# arcana-academy
-A fantasy academy RPG powered by real-life study progress.
+# ARCANA ACADEMY v0.4.0
+Mobile-first fantasy academy study RPG.
