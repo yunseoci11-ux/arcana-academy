@@ -1,2 +1,2 @@
-# ARCANA ACADEMY v0.9.0
-Four-year campaign and graduation archive.
+# ARCANA ACADEMY v0.11.0
+Campus life, branching dialogue, admission report and searchable roster. Local save key unchanged.
